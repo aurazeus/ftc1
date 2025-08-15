@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2.5rem;
+  --text-2xl: 3rem;
+
+  --border-sm: 28px;
+  --border-md: 32px;
+  --border-lg: 40px;
+
+  --white: #FFFFFF;
+  --black: #000000;
+  --light-white: #F5F5F5;
+  --light-gray: #EFEFEF;
+  --light-black: #1A1A1A;
+
+  --geist: "Geist", sans-serif;
+  --inter: "Inter", sans-serif;
+
+  --font-base: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+}
+
+html {
+  --pill: var(--text-sm);
+  --body: var(--font-base);
+  --p: var(--text-base);
+  --button: var(--text-base);
+  --span: var(--text-lg);
+  --h2: var(--text-xl);
+  --h1: var(--text-2xl);
+
+  --color-primary: var(--black);
+  --color-secondary: var(--light-black);
+  --color-bg: var(--light-white);
+  --color-card-top-bg: var(--light-gray);
+
+  --inner-card-border: var(--border-sm);
+  --button-border: var(--border-md);
+  --card-border: var(--border-lg);
+}
+
+@layer typography {
+  body {
+    font-family: var(--inter);
+    font-size: var(--text-base);
+    min-height: 100svh;
+    font-weight: var(--font-medium);
+    background-color: var(--color-bg);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--geist);
+    font-weight: var(--font-semibold);
+  }
+}
+
+.pricing {
+  max-width: 1100px;
+  margin-inline: auto;
+  margin-block: 6rem;
+  gap: 2.875rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: var(--h1);
+  line-height: 55.2px;
+  letter-spacing: -4%;
+  margin-bottom: 9px;
+}
+
+h1+p {
+  font-family: var(--geist);
+  font-weight: var(--font-medium);
+  line-height: 25.7px;
+  letter-spacing: -2%;
+}
+
+.card-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border-radius: var(--card-border);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    0 41.379px 54.529px rgba(0, 0, 0, 0.04),
+    0 7.41px 7.41px rgba(11, 32, 103, 0.03),
+    0 1.059px 2.117px rgba(11, 32, 103, 0.10);
+  flex: 1;
+  max-width: 353.1px;
+  padding-bottom: 4.5rem;
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+  padding: 14px;
+  box-shadow:
+    0 41.379px 54.529px 0 rgba(0, 0, 0, 0.12),
+    0 7.41px 7.41px 0 rgba(11, 32, 103, 0.03),
+    0 1.059px 2.117px 0 rgba(11, 32, 103, 0.10);
+  border-radius: var(--card-border);
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.625rem;
+}
+
+.card-details>p {
+  padding: .75rem;
+  line-height: 1.1;
+  letter-spacing: -2%;
+}
+
+.card-pricing {
+  background-color: var(--color-card-top-bg);
+  border-radius: var(--inner-card-border);
+  padding: var(--text-sm);
+}
+
+.category {
+  background-color: var(--white);
+  border-radius: 99px;
+  font-size: var(--pill);
+  font-weight: var(--font-bold);
+  justify-self: start;
+  padding: .5rem 1.125rem;
+  margin-bottom: 3.5rem;
+  text-transform: uppercase;
+}
+
+.price {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+
+  span {
+    font-size: var(--text-lg);
+  }
+}
+
+button {
+  border: none;
+  background-color: var(--color-secondary);
+  color: var(--white);
+  font-size: var(--button);
+  letter-spacing: -2%;
+  padding: 1.125rem;
+  border-radius: var(--button-border);
+  box-shadow:
+    0 7.41px 7.41px 0 rgba(0, 0, 0, 0.25),
+    0 1.06px 2.12px 0 rgba(0, 0, 0, 1),
+    0 1.98px 0.66px 0 #000, 0 1.976px 0.659px 0 rgba(255, 245, 245, 0.18) inset,
+    0 9.223px 17.063px 0 rgba(255, 255, 255, 0.25) inset,
+    0 -7.2px 2.79px 0 rgba(32, 34, 32, 1) inset;
+}
+
+.card-bottom {
+  display: flex;
+  flex-direction: column;
+  padding: 2.75rem 1.375rem;
+  gap: 1.375rem;
+}
+
+.card-bottom p {
+  line-height: 1.1;
+  letter-spacing: -2%;
+  display: flex;
+  gap: 9px;
+}
+
+.card-gradient {
+  position: relative;
+  border-radius: var(--inner-card-border);
+  overflow: hidden;
+}
+
+.card-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(193, 69, 255, 0.2) 0%, rgba(31, 221, 242, 0.2) 100%);
+  filter: blur(40px);
+  z-index: 1;
+  pointer-events: none;
+}
